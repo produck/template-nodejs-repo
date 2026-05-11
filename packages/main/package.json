@@ -1,0 +1,23 @@
+{
+  "name": "@produck/main",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Main package description",
+  "exports": {
+    ".": {
+      "import": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/index.mjs",
+    "coverage": "c8 --reporter=lcov --reporter=html --reporter=text-summary node --test test/index.mjs",
+    "lint": "eslint src test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "c8": "^8.0.0",
+    "eslint": "^9.0.0"
+  }
+}

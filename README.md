@@ -1,51 +1,79 @@
-# @produck/template-nodejs-repo
+# @produck/workspace - Monorepo Template
 
-Node.js project template following @produck organization standards.
+Monorepo workspace structure for @produck projects using Lerna.
 
-This is a **template repository**. Choose the branch that matches your
-project type and use "Use this template" to create your new repository.
+## Structure
 
-## Project Modes
+```
+.
+├── packages/
+│   └── main/                 # Main package
+│       ├── src/             # Source code
+│       ├── test/            # Test files
+│       └── package.json
+├── lerna.json               # Lerna configuration
+├── package.json             # Root workspace config
+└── [shared config files]    # .editorconfig, .gitattributes, etc.
+```
 
-Choose one of the following branches based on your project structure:
+## Getting Started
 
-### [template-monorepo](../../tree/template-monorepo)
+### 1. Install dependencies
 
-Monorepo workspace using Lerna/npm workspaces.
+```bash
+npm run deps:install
+```
 
-- **Structure:** Multiple packages under `packages/` directory
-- **Best for:** Mono-packages, shared libraries, multi-service projects
-- **Key files:** `lerna.json`, root `package.json` with workspaces
-- **Examples:** @produck/is-sub-constructor
+This installs root-level devDependencies and links workspace packages.
 
-### [template-standalone](../../tree/template-standalone)
+### 2. Add packages
 
-Single-package standalone project.
+To add more packages to the monorepo:
 
-- **Structure:** Single package at root level
-- **Best for:** Single-purpose libraries, applications
-- **Key files:** Root `package.json`, `src/`, `test/` directories
-- **Examples:** Individual utilities, services
+```bash
+mkdir -p packages/your-package/{src,test}
+cp packages/main/package.json packages/your-package/package.json
+# Edit the new package.json to update name and description
+```
 
-## Shared Standards
+### 3. Run scripts
 
-All branches inherit the organization baselines from the `main` branch:
+```bash
+npm run test        # Run tests in all packages
+npm run coverage    # Generate coverage reports
+npm run lint        # Lint all packages
+npm run publish     # Publish to npm using Lerna
+```
 
-- **Commit convention:** [TAG] <target>: summary format
-  (See [commit-convention.md](docs/commit-convention.md))
-- **Editor config:** 2-space indent, UTF-8, 80-char markdown lines
-  (See [.editorconfig](.editorconfig))
-- **Line endings:** LF by default, CRLF for Windows scripts
-  (See [.gitattributes](.gitattributes))
-- **Dependencies:** npm only, LTS Node.js
-  (See [nodejs-initialization.md](docs/nodejs-initialization.md))
+## Scripts Reference
 
-## How to Use This Template
+All scripts follow @produck organization standards:
 
-1. Visit the branch you want (template-monorepo or template-standalone)
-2. Click **"Use this template"** button
-3. Create your new repository with this template
-4. Follow the README in the generated repository
+| Script | Description |
+|--------|-------------|
+| `deps:install` | Install dependencies (npm install) |
+| `test` | Run tests using Node.js native test runner |
+| `coverage` | Generate coverage report (c8) |
+| `lint` | Run ESLint (requires eslint config) |
+| `publish` | Publish packages using Lerna |
+
+## Package Configuration
+
+Each package in `packages/` must have:
+- `package.json` with all required scripts
+- `src/index.mjs` as main entry point (ESM)
+- `test/index.mjs` for tests
+- Node.js LTS requirement in `engines`
+
+## Version Management
+
+Versions are managed by Lerna. To publish:
+
+```bash
+npm run publish
+```
+
+See [lerna.json](lerna.json) for version mode (independent by default).
 
 ## Contributing
 

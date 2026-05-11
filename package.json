@@ -1,0 +1,23 @@
+{
+  "name": "@produck/workspace",
+  "version": "0.0.1",
+  "type": "module",
+  "private": true,
+  "description": "Monorepo workspace for @produck projects",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "deps:install": "npm install",
+    "test": "npm run test --workspaces",
+    "coverage": "npm run coverage --workspaces",
+    "lint": "npm run lint --workspaces",
+    "publish": "lerna publish"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "lerna": "^8.0.0"
+  }
+}
