@@ -1,51 +1,96 @@
-# @produck/template-nodejs-repo
+# @produck/my-package
 
-Node.js project template following @produck organization standards.
+Standalone Node.js package following @produck organization standards.
 
-This is a **template repository**. Choose the branch that matches your
-project type and use "Use this template" to create your new repository.
+## Structure
 
-## Project Modes
+```
+.
+├── src/                     # Source code
+│   └── index.mjs           # Main entry point
+├── test/                    # Test files
+│   └── index.mjs           # Test suite
+├── package.json            # Project configuration
+├── .editorconfig           # Editor settings
+├── .gitattributes          # Git configuration
+└── docs/                   # Documentation
+```
 
-Choose one of the following branches based on your project structure:
+## Getting Started
 
-### [template-monorepo](../../tree/template-monorepo)
+### 1. Install dependencies
 
-Monorepo workspace using Lerna/npm workspaces.
+```bash
+npm run deps:install
+```
 
-- **Structure:** Multiple packages under `packages/` directory
-- **Best for:** Mono-packages, shared libraries, multi-service projects
-- **Key files:** `lerna.json`, root `package.json` with workspaces
-- **Examples:** @produck/is-sub-constructor
+### 2. Write code
 
-### [template-standalone](../../tree/template-standalone)
+Edit `src/index.mjs` with your module implementation.
 
-Single-package standalone project.
+### 3. Write tests
 
-- **Structure:** Single package at root level
-- **Best for:** Single-purpose libraries, applications
-- **Key files:** Root `package.json`, `src/`, `test/` directories
-- **Examples:** Individual utilities, services
+Add tests to `test/index.mjs` using Node.js native test runner:
 
-## Shared Standards
+```javascript
+import { describe, it } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { yourFunction } from '../src/index.mjs';
 
-All branches inherit the organization baselines from the `main` branch:
+describe('Your module', () => {
+  it('should do something', () => {
+    assert.equal(yourFunction(), expected);
+  });
+});
+```
 
-- **Commit convention:** [TAG] <target>: summary format
-  (See [commit-convention.md](docs/commit-convention.md))
-- **Editor config:** 2-space indent, UTF-8, 80-char markdown lines
-  (See [.editorconfig](.editorconfig))
-- **Line endings:** LF by default, CRLF for Windows scripts
-  (See [.gitattributes](.gitattributes))
-- **Dependencies:** npm only, LTS Node.js
-  (See [nodejs-initialization.md](docs/nodejs-initialization.md))
+### 4. Run commands
 
-## How to Use This Template
+```bash
+npm run test        # Run tests
+npm run coverage    # Generate coverage report
+npm run lint        # Run linter
+npm run publish     # Publish to npm
+```
 
-1. Visit the branch you want (template-monorepo or template-standalone)
-2. Click **"Use this template"** button
-3. Create your new repository with this template
-4. Follow the README in the generated repository
+## Scripts Reference
+
+All scripts follow @produck organization standards:
+
+| Script | Description |
+|--------|-------------|
+| `deps:install` | Install dependencies (npm install) |
+| `test` | Run tests using Node.js native test runner |
+| `coverage` | Generate coverage report (c8) |
+| `lint` | Run ESLint (requires eslint config) |
+| `publish` | Publish to npm registry |
+
+## Testing
+
+This template uses Node.js built-in test runner (no external framework).
+
+Run tests:
+```bash
+npm run test
+```
+
+Generate coverage:
+```bash
+npm run coverage
+```
+
+Coverage reports are generated in `coverage/` directory.
+
+## Publishing
+
+Before publishing, update version in `package.json`:
+
+```bash
+npm run publish
+```
+
+See [nodejs-initialization.md](docs/nodejs-initialization.md) for
+publication details.
 
 ## Contributing
 
